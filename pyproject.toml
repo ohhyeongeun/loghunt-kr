@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "loghunt-kr"
+version = "0.1.0"
+description = "Zeek HTTP/DNS 로그와 Sysmon 로그에서 이상징후를 찾는 한국어 보안관제 CLI"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "ohhyeongeun" }]
+keywords = ["zeek", "sysmon", "soc", "threat-hunting", "log-analysis", "korean"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "build>=1.2"]
+
+[project.scripts]
+loghunt = "loghunt.cli:main"
+
+[project.urls]
+Repository = "https://github.com/ohhyeongeun/loghunt-kr"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+loghunt = ["*.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
