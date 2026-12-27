@@ -1,7 +1,8 @@
 """HTML과 JSON 보고서. 로그 내용은 공격자가 조작할 수 있으므로 모두 이스케이프합니다.
 
 보안 원칙: strict CSP (`default-src 'none'; style-src 'unsafe-inline'`)를 유지하면서
-JavaScript 없이 순수 CSS(:checked 필터, <details> 증거 패널)만으로 인터랙티브 SOC 대시보드를 제공합니다.
+JavaScript 없이 순수 CSS(:checked 필터, <details> 증거 패널)만으로
+인터랙티브 SOC 대시보드를 제공합니다.
 """
 
 from __future__ import annotations
@@ -38,7 +39,8 @@ STYLE = """
 body{margin:0;background:var(--bg);color:var(--ink);
   font:14.5px/1.6 "Pretendard","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
 main{max-width:1080px;margin:0 auto;padding:32px 20px 72px}
-.hero{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px 26px;margin-bottom:22px}
+.hero{background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  padding:24px 26px;margin-bottom:22px}
 .hero-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px}
 h1{font-size:24px;margin:0;letter-spacing:-.02em}
 .csp-pill{font-size:12px;color:var(--mute);background:var(--soft);border:1px solid var(--line);
@@ -54,17 +56,20 @@ p{margin:6px 0}
 .stat.s-high{border-left:4px solid var(--high)}.stat.s-high b{color:var(--high)}
 .stat.s-med{border-left:4px solid var(--med)}.stat.s-med b{color:var(--med)}
 .stat.s-low{border-left:4px solid var(--low)}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:18px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:18px 20px;margin-bottom:18px}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:13.5px}
-th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);
+  vertical-align:middle}
 th{color:var(--mute);font-weight:600;font-size:12.5px}
 tr:last-child td{border-bottom:none}
 .bar-wrap{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 .bar{display:inline-block;height:10px;background:linear-gradient(90deg,var(--bar),var(--bar2));
   border-radius:999px;min-width:6px}
 .chip{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:6px;
-  padding:1px 7px;font-size:12px;margin:2px 4px 2px 0;font-family:ui-monospace,Consolas,Menlo,monospace}
+  padding:1px 7px;font-size:12px;margin:2px 4px 2px 0;
+  font-family:ui-monospace,Consolas,Menlo,monospace}
 .atk{display:inline-block;background:var(--atk-bg);color:var(--atk);border-radius:999px;
   padding:1px 8px;font-size:12px;font-weight:600;font-family:ui-monospace,Consolas,Menlo,monospace}
 .tag{border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;display:inline-block}
@@ -73,8 +78,9 @@ tr:last-child td{border-bottom:none}
 .tag.s1{background:var(--low-bg);color:var(--low);border:1px solid var(--line)}
 .filter-box input[type=radio]{position:absolute;opacity:0;pointer-events:none}
 .filter-bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
-.filter-bar label{cursor:pointer;padding:6px 13px;border-radius:999px;font-size:13px;font-weight:600;
-  background:var(--surface);border:1px solid var(--line);color:var(--mute);user-select:none}
+.filter-bar label{cursor:pointer;padding:6px 13px;border-radius:999px;font-size:13px;
+  font-weight:600;background:var(--surface);border:1px solid var(--line);
+  color:var(--mute);user-select:none}
 #f-all:checked~.filter-bar label[for=f-all],
 #f-s3:checked~.filter-bar label[for=f-s3],
 #f-s2:checked~.filter-bar label[for=f-s2],
@@ -94,9 +100,12 @@ pre{background:var(--soft);border:1px solid var(--line);padding:10px 12px;border
   white-space:pre-wrap;margin:8px 0 0}
 details{margin:10px 0}
 summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--bar);user-select:none}
-.action-box{background:var(--soft);border-radius:8px;padding:9px 12px;margin-top:10px;font-size:13.5px}
-.note-banner{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-top:14px}
-footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mute)}
+.action-box{background:var(--soft);border-radius:8px;padding:9px 12px;margin-top:10px;
+  font-size:13.5px}
+.note-banner{background:var(--soft);border:1px solid var(--line);border-radius:10px;
+  padding:10px 14px;margin-top:14px}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);
+  font-size:12.5px;color:var(--mute)}
 @media print{body{background:#fff;color:#000}.filter-bar{display:none}.f{break-inside:avoid}}
 """
 
@@ -144,7 +153,8 @@ def to_html(findings: list[Finding], hosts: list[HostSummary], logs: Logs) -> st
     top = max((h.score for h in hosts), default=1)
     rows = "".join(
         f"<tr><td><b>{escape(h.name)}</b></td><td><span class=bar-wrap>"
-        f"<span class=bar style='width:{h.score / top * 120:.0f}px'></span><b>{h.score}</b></span></td>"
+        f"<span class=bar style='width:{h.score / top * 120:.0f}px'></span>"
+        f"<b>{h.score}</b></span></td>"
         f"<td>{''.join(f'<span class=chip>{escape(s)}</span>' for s in h.sources)}</td>"
         f"<td>{''.join(f'<span class=chip>{escape(r)}</span>' for r in h.rules)}</td></tr>"
         for h in hosts
@@ -171,7 +181,9 @@ def to_html(findings: list[Finding], hosts: list[HostSummary], logs: Logs) -> st
     if logs.skipped_lines:
         notes.append(f"형식이 맞지 않아 건너뛴 줄: {logs.skipped_lines:,}")
     note_html = (
-        "<div class=note-banner>" + "".join(f"<p class=mute>{escape(n)}</p>" for n in notes) + "</div>"
+        "<div class=note-banner>"
+        + "".join(f"<p class=mute>{escape(n)}</p>" for n in notes)
+        + "</div>"
         if notes
         else ""
     )
@@ -179,11 +191,13 @@ def to_html(findings: list[Finding], hosts: list[HostSummary], logs: Logs) -> st
         "<section class=panel><h2>먼저 볼 호스트 (우선순위)</h2>"
         "<p class=mute>점수는 탐지된 규칙별 최고 등급(높음 3, 중간 2, 낮음 1)의 합입니다. "
         "여러 종류의 로그에서 함께 발견된 호스트부터 확인하세요.</p>"
-        "<div class=scroll><table><tr><th>호스트</th><th>위험 점수</th><th>관측 로그</th><th>탐지 규칙</th></tr>"
+        "<div class=scroll><table>"
+        "<tr><th>호스트</th><th>위험 점수</th><th>관측 로그</th><th>탐지 규칙</th></tr>"
         f"{rows}</table></div></section>"
         if hosts
         else "<section class=panel><h2>탐지된 이상징후가 없습니다</h2>"
-        "<p class=mute>분석 대상 로그에서 기준치를 초과한 이상 패턴이 발견되지 않았습니다.</p></section>"
+        "<p class=mute>분석 대상 로그에서 기준치를 초과한 "
+        "이상 패턴이 발견되지 않았습니다.</p></section>"
     )
     findings_section = (
         "<h2>탐지 내역</h2>"
