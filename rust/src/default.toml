@@ -1,0 +1,24 @@
+# loghunt 설정. 환경에 맞게 고친 뒤 `loghunt scan -c 파일`로 사용하세요.
+
+[network]
+# 내부망 대역. 이 밖의 주소는 외부로 봅니다.
+internal = ["10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"]
+# 사내 지정 DNS 서버. 비워 두면 DNS-02(비허가 DNS) 규칙을 건너뜁니다.
+dns_servers = []
+# 사내에서 허용한 프록시 서버 IP.
+proxies = []
+
+[allow]
+# 서브도메인이 길어도 정상인 CDN, 클라우드 도메인 (DNS-01에서 제외)
+long_subdomains = ["microsoft.com", "akamaized.net", "amazonaws.com", "cloudfront.net", "windows.net"]
+# 정상 설치 폴더 (END-01, END-03에서 제외)
+program_dirs = ['C:\Windows', 'C:\Program Files', 'C:\Program Files (x86)']
+
+[threshold]
+unusual_methods = 10        # HTTP-01: 출발지별 횟수가 이 값을 넘으면 탐지
+upload_mb = 1.0             # HTTP-02: 업로드 최소 크기(MB)
+subdomain_length = 20       # DNS-01: 서브도메인 길이가 이 값을 넘으면 탐지
+tunnel_subdomains = 20      # DNS-01: 긴 서브도메인 종류가 이 값 이상이면 '높음'
+nxdomain_names = 20         # DNS-03: 존재하지 않는 도메인 종류
+connections = 50            # END-03: 외부 접속 횟수
+destinations = 20           # END-03: 외부 접속 대상 수
