@@ -50,6 +50,7 @@ wevtutil qe Microsoft-Windows-Sysmon/Operational /f:xml > sysmon.xml
 | HTTP-03 | 사이트 이동 후 IP 주소에서 실행파일 다운로드 | T1189 |
 | HTTP-04 | 그림이나 문서로 위장한 실행파일 | T1036 |
 | HTTP-05 | 허가되지 않은 프록시 | T1090 |
+| HTTP-06 | HTTP 4xx/5xx 오류 응답 집중(Rust 스캐너) | T1595 |
 | DNS-01 | 비정상적으로 긴 서브도메인(터널링) | T1071.004 |
 | DNS-02 | 비허가 DNS 서버 사용 | T1071.004 |
 | DNS-03 | 없는 도메인 반복 질의(DGA) | T1568.002 |
@@ -87,3 +88,4 @@ pytest
 보안관제 강의의 종합 과제 주제(산업망 HTTP·DNS·Sysmon 로그 분석)에서 출발해 새로 작성한 독립 프로젝트입니다. 강의 자료는 포함하지 않으며, 강의 제공 기관과 관련이 없습니다. 데모 데이터는 모두 가상이고 예약된 문서용 주소를 사용합니다.
 
 [MIT License](LICENSE)
+

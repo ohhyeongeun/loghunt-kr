@@ -46,7 +46,7 @@ def test_find_rust_binary_posix_and_fallback(tmp_path, monkeypatch):
 def test_find_rust_binary_uses_path_fallback(tmp_path, monkeypatch):
     monkeypatch.setattr(rust_bridge, "_REPO_ROOT", tmp_path)
     monkeypatch.setattr(rust_bridge.shutil, "which", lambda _name: "/usr/local/bin/loghunt-rs")
-    assert str(rust_bridge.find_rust_binary()) == "/usr/local/bin/loghunt-rs"
+    assert rust_bridge.find_rust_binary() == Path("/usr/local/bin/loghunt-rs")
 
 
 def test_scan_fast_missing_binary_raises(tmp_path, monkeypatch):
